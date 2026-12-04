@@ -69,6 +69,8 @@ figcaption { font-size: var(--s1); color: var(--muted); margin-top: 12px; line-h
   transition: transform 320ms var(--ease);
 }
 .bar.is-hidden { transform: translateY(-100%); }
+.bar__note { grid-column: 1 / -1; margin: -14px calc(-1 * var(--m)) 0; padding: 6px var(--m); background: var(--ink); color: var(--field-1-ink); font-size: var(--s1); }
+.bar__note a { color: inherit; }
 .bar__mark { font-weight: 800; font-size: var(--s2); letter-spacing: -0.02em; text-decoration: none; }
 .bar__nav { display: flex; gap: 24px; }
 .bar__nav a { text-decoration: none; position: relative; padding: 6px 0; }
@@ -323,6 +325,7 @@ figcaption { font-size: var(--s1); color: var(--muted); margin-top: 12px; line-h
 @media (max-width: 760px) {
   :root { --g: 16px; }
   .bar { grid-template-columns: 1fr auto; gap: 12px; padding: 10px 16px; }
+  .bar__note { margin: -10px -16px 0; padding: 6px 16px; }
   .bar__nav { display: none; }
   .bar__mark { font-size: var(--s1); }
 

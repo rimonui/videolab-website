@@ -203,7 +203,7 @@ figcaption { font-size: var(--s1); color: var(--muted); margin-top: 12px; line-h
 .lineup__table td:nth-child(4) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lineup__table tbody tr:not(.lineup__group) { transition: transform var(--t-ui) var(--ease), opacity var(--t-ui) ease; }
 .lineup__group th {
-  position: sticky; top: 56px; z-index: 1; background: var(--field-1);
+  background: var(--field-1);
   color: #e9a7a0; padding: 72px 0 12px !important; font-weight: 500 !important;
 }
 .lineup__table a { text-decoration-color: #e9a7a0; }
@@ -368,7 +368,7 @@ figcaption { font-size: var(--s1); color: var(--muted); margin-top: 12px; line-h
   .lineup__table td:nth-child(2), .lineup__table td:nth-child(3), .lineup__table td:nth-child(4) { font-size: var(--s1); opacity: .85; }
   .lineup__table td:nth-child(3) { display: none; }
   .lineup__group { display: block !important; margin: 0 !important; }
-  .lineup__group th { display: block; top: 52px; padding: 40px 0 12px !important; font-size: 1.375rem; }
+  .lineup__group th { display: block; padding: 40px 0 12px !important; font-size: 1.375rem; }
 
   .stay { height: auto; min-height: 0; background: var(--field-1); }
   .stay__img { position: relative; height: 70svh; transform: none; }

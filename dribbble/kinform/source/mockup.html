@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --W: 1600px; --H: 1200px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: var(--W); height: var(--H); overflow: hidden; background: #e9e7ef; }
+  body { font-family: -apple-system, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif; }
+
+  /* ---------- background ---------- */
+  .bg { position: absolute; inset: 0; overflow: hidden; background: #ECE9F1; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(120px); }
+  .b1 { width: 1100px; height: 900px; left: -380px; top: -420px; background: #3B4BFF; opacity: .85; }
+  .b2 { width: 900px;  height: 800px; right: -300px; top: -260px; background: #B9A6FF; opacity: .9; }
+  .b3 { width: 1100px; height: 900px; right: -380px; bottom: -480px; background: #FF9EC0; opacity: .95; }
+  .b4 { width: 900px;  height: 700px; left: -300px; bottom: -380px; background: #BFE7C9; opacity: .9; }
+  .b5 { width: 700px;  height: 500px; left: 450px; top: 380px; background: #FFF6EC; opacity: .9; }
+  /* dotted canvas grid, echoing the site */
+  .dots { position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(20,20,40,.16) 1.2px, transparent 1.4px);
+    background-size: 28px 28px; background-position: 14px 10px;
+    -webkit-mask-image: radial-gradient(120% 90% at 50% 40%, transparent 35%, #000 85%);
+    mask-image: radial-gradient(120% 90% at 50% 40%, transparent 35%, #000 85%); opacity: .55; }
+  .grain { position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+  /* ---------- window ---------- */
+  .glass { position: absolute; left: 86px; top: 50px; width: 1428px; height: 1300px; border-radius: 26px;
+    background: rgba(255,255,255,.28); border: 1px solid rgba(255,255,255,.55);
+    box-shadow: 0 40px 120px rgba(40,30,90,.28), 0 8px 30px rgba(40,30,90,.12), inset 0 1px 0 rgba(255,255,255,.7);
+    backdrop-filter: blur(24px); }
+  .win { position: absolute; left: 100px; top: 64px; width: 1400px; height: 1300px; border-radius: 14px;
+    overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(20,20,40,.10), 0 10px 30px rgba(30,20,70,.18); }
+  .bar { position: relative; height: 52px; background: #F7F7F8; border-bottom: 1px solid #E6E6EA; }
+  .lights { position: absolute; left: 20px; top: 20px; display: flex; gap: 8px; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.12); }
+  .lights i:nth-child(1) { background: #FF5F57; } .lights i:nth-child(2) { background: #FEBC2E; } .lights i:nth-child(3) { background: #28C840; }
+  .nav { position: absolute; left: 100px; top: 17px; display: flex; gap: 18px; color: #9A9AA2; }
+  .nav svg { width: 18px; height: 18px; }
+  .url { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 520px; height: 32px;
+    border-radius: 9px; background: #EDEDF0; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: #3A3A40; letter-spacing: -.01em; overflow: hidden; }
+  .url .lock { width: 12px; height: 12px; margin-right: 7px; color: #8E8E96; }
+  .url .reload { position: absolute; right: 9px; top: 7px; width: 18px; height: 18px; color: #6E6E76; }
+  .url .prog { position: absolute; left: 0; bottom: 0; height: 2.5px; background: #2E6BFF; border-radius: 2px; }
+  .tools { position: absolute; right: 20px; top: 16px; display: flex; gap: 18px; color: #9A9AA2; }
+  .tools svg { width: 19px; height: 19px; }
+  .screen { position: absolute; left: 0; top: 52px; width: 1400px; height: 1300px; background: #fff; }
+  .screen img { display: block; width: 1400px; height: auto; }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="blob b4"></div><div class="blob b5"></div>
+    <div class="dots"></div><div class="grain"></div>
+  </div>
+  <div class="glass"></div>
+  <div class="win">
+    <div class="bar">
+      <div class="lights"><i></i><i></i><i></i></div>
+      <div class="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M9 5v14"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.45"><path d="M9 18l6-6-6-6"/></svg>
+      </div>
+      <div class="url">
+        <svg class="lock" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10V7a5 5 0 0 0-10 0v3H5v12h14V10h-2zm-8 0V7a3 3 0 0 1 6 0v3H9z"/></svg>
+        kinform.framer.website
+        <svg class="reload" id="reload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        <div class="prog" id="prog" style="width:0"></div>
+      </div>
+      <div class="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/></svg>
+      </div>
+    </div>
+    <div class="screen" id="screen"></div>
+  </div>
+<script>
+  // ?shot=<img url> embeds a still; ?angle=deg&prog=0..1&progOpacity=0..1 drive the reload state
+  const q = new URLSearchParams(location.search);
+  if (q.get('shot')) { const im = new Image(); im.src = q.get('shot'); document.getElementById('screen').appendChild(im); }
+  window.setState = (angle, prog, po) => {
+    document.getElementById('reload').style.transform = `rotate(${angle}deg)`;
+    const p = document.getElementById('prog'); p.style.width = (prog * 100) + '%'; p.style.opacity = po;
+  };
+  if (q.get('scale')) document.documentElement.style.zoom = q.get('scale');
+</script>
+</body>
+</html>
